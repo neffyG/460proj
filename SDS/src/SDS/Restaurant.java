@@ -8,18 +8,18 @@ public class Restaurant implements IPublisher {
     public CampusLocation location;
     public Broker broker;
 
-    public Restaurant(String n, CampusLocation l, Broker b) {
-        name = n;
-        location = l;
-        broker = b;
+    public Restaurant(String name, CampusLocation location, Broker broker) {
+        this.name = name;
+        this.location = location;
+        this.broker = broker;
     }
 
     @Override
-    public void publish(String item, int q,
+    public void publish(String item, int qty,
                         LocalDateTime start, LocalDateTime end,
                         CampusLocation campus) {
 
-        FoodItem fi = new FoodItem(name, item, q, start, end, campus);
+        FoodItem fi = new FoodItem(name, item, qty, start, end, campus);
         broker.handlePublish(fi);
     }
 }

@@ -1,11 +1,3 @@
-/*
- * CSE 460 Fall 2025
- * 
- * Five Sample Test cases: 1, 2, 3, 4, 5 
- *      Three Sample ungraded test cases: 1, 2, 5
- *      Two Sample graded test cases: 3, 4
- */
-
 package SDS;
 
 import static org.junit.Assert.*;

@@ -1,36 +1,28 @@
 package SDS;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Broker {
 
-    private List<Restaurant> restaurants;
-    private List<DiningSubscriber> subscribers;
-    private List<String> notifications;
+    private static final DateTimeFormatter FORMATTER =
+            DateTimeFormatter.ofPattern("MM/dd/yyyy HH:mm");
 
-    public Broker() {
-        restaurants = new ArrayList<>();
-        subscribers = new ArrayList<>();
-        notifications = new ArrayList<>();
-    }
+    private List<DiningSubscriber> subscribers = new ArrayList<>();
+    private List<String> notifications = new ArrayList<>();
 
     public void publish(String restaurantName, String itemName,
                         int qty, String start, String end, String campus) {
-
-        Restaurant r = new Restaurant(
-                restaurantName,
-                new CampusLocation(campus),
-                this
-        );
 
         FoodItem fi = new FoodItem(
                 restaurantName,
                 itemName,
                 qty,
-                java.time.LocalDateTime.parse(start.replace(" ", "T")),
-                java.time.LocalDateTime.parse(end.replace(" ", "T")),
-                new CampusLocation(campus)
+                LocalDateTime.parse(start, FORMATTER),
+                LocalDateTime.parse(end, FORMATTER),
+                CampusLocation.fromString(campus)
         );
 
         handlePublish(fi);
@@ -39,18 +31,22 @@ public class Broker {
     public void subscribe(String diner, String itemName,
                           int qty, String start, String end, String campus) {
 
-        DiningSubscriber ds =
-                new DiningSubscriber(diner, itemName, qty, start, end, campus);
+        DiningSubscriber d = new DiningSubscriber(
+                diner,
+                itemName,
+                qty,
+                start,
+                end,
+                campus
+        );
 
-        subscribers.add(ds);
+        subscribers.add(d);
     }
 
     public void handlePublish(FoodItem fi) {
-
-        for (DiningSubscriber ds : subscribers) {
-            if (ds.matches(fi)) {
-                String note = ds.createNotification(fi);
-                notifications.add(note);
+        for (DiningSubscriber d : subscribers) {
+            if (d.matches(fi)) {
+                notifications.add(d.createNotification(fi));
             }
         }
     }
@@ -62,6 +58,5 @@ public class Broker {
     public void reset() {
         subscribers.clear();
         notifications.clear();
-        restaurants.clear();
     }
 }

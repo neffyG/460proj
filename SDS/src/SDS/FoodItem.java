@@ -2,25 +2,26 @@ package SDS;
 
 import java.time.LocalDateTime;
 
-public class Restaurant implements IPublisher {
+public class FoodItem {
 
-    public String name;
+    public String restaurantName;
+    public String itemName;
+    public int quantity;
+
+    public LocalDateTime start;
+    public LocalDateTime end;
+
     public CampusLocation location;
-    public Broker broker;
 
-    public Restaurant(String n, CampusLocation l, Broker b) {
-        name = n;
-        location = l;
-        broker = b;
-    }
+    public FoodItem(String restaurantName, String itemName, int quantity,
+                    LocalDateTime start, LocalDateTime end,
+                    CampusLocation location) {
 
-    // Publish a new food item
-    @Override
-    public void publish(String item, int q,
-                        LocalDateTime start, LocalDateTime end,
-                        CampusLocation campus) {
-
-        FoodItem fi = new FoodItem(name, item, q, start, end, campus);
-        broker.handlePublish(fi);
+        this.restaurantName = restaurantName;
+        this.itemName = itemName;
+        this.quantity = quantity;
+        this.start = start;
+        this.end = end;
+        this.location = location;
     }
 }
